@@ -1,14 +1,14 @@
 {
-  "version": "1.4",
+  "version": "9.9",
   "releasedAt": "2026-11-29",
-  "notes": "当前最新版本 1.4",
+  "notes": "测试更新检测",
   "desktop": {
-    "version": "1.4",
+    "version": "9.9",
     "installer": "https://aka.doubaocdn.com/s/lInMnEDLwN",
     "portable": "https://aka.doubaocdn.com/s/0XRQZBUcDh"
   },
   "mobile": {
-    "version": "1.4",
-    "apk": "https://aka.doubaocdn.com/s/8vjBO1HgcD"
+    "version": "9.9",
+    "apk": "https://aka.doubaocdn.com/s/T3RDgHfGU7"
   }
 }
