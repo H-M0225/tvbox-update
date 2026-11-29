@@ -4,11 +4,11 @@
   "notes": "电脑版和手机版新增检查更新；版本号统一为 1.5",
   "desktop": {
     "version": "1.5",
-    "installer": "https://aka.doubaocdn.com/s/Vd9gx8nbts",
-    "portable": "https://aka.doubaocdn.com/s/EzYo8HmLPR"
+    "installer": "https://aka.doubaocdn.com/s/V9jxFdhI2w",
+    "portable": "https://aka.doubaocdn.com/s/7fG8qE9Kqs"
   },
   "mobile": {
     "version": "1.5",
-    "apk": "https://aka.doubaocdn.com/s/RelwtxQSnn"
+    "apk": "https://aka.doubaocdn.com/s/SPTVzaMIeB"
   }
 }
