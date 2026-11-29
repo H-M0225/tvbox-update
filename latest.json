@@ -1,14 +1,14 @@
 {
-  "version": "9.9",
+  "version": "1.5",
   "releasedAt": "2026-11-29",
-  "notes": "测试更新检测",
+  "notes": "电脑版和手机版新增检查更新；版本号统一为 1.5",
   "desktop": {
-    "version": "9.9",
-    "installer": "https://aka.doubaocdn.com/s/lInMnEDLwN",
-    "portable": "https://aka.doubaocdn.com/s/0XRQZBUcDh"
+    "version": "1.5",
+    "installer": "https://aka.doubaocdn.com/s/6zsOMNCD7H",
+    "portable": "https://aka.doubaocdn.com/s/fISgKHXtS0"
   },
   "mobile": {
-    "version": "9.9",
+    "version": "1.5",
     "apk": "https://aka.doubaocdn.com/s/T3RDgHfGU7"
   }
 }
