@@ -18,23 +18,12 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - name: Download and verify assets
+      - name: Download assets
         run: |
-          set -euo pipefail
-          dl() {
-            dest="$1"; shift
-            for round in 1 2; do
-              for url in "$@"; do
-                curl -fL --retry 3 --retry-all-errors --retry-delay 5 --connect-timeout 20 -o "$dest" "$url" && return 0
-                wget --no-check-certificate -t 2 -T 90 -O "$dest" "$url" && return 0
-              done
-              sleep 10
-            done
-            return 1
-          }
-          dl 'TVBox-Desktop-Setup-1.11.exe' 'https://p3-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/89e091866f5645c18eeb71d98da26e60~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=021796039806153fdbddc070004080a2100000000200045e2f3ef&rrcfp=935dee89&x-expires=1796645308&x-signature=UsW%2FkIu4SDazJwbdrGK8VCtERTk%3D' 'https://aka.doubaocdn.com/s/5hgKDq0xZg'
-          dl 'TVBox-Desktop-Portable-1.11.zip' 'https://p6-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/c9772a7afd8f4cb283bea86d8ae98811~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=021796039806153fdbddc070004080a2100000000200045e2f3ef&rrcfp=935dee89&x-expires=1796645308&x-signature=R6Kq%2BvjHvuV0jzhGuUUMWOpNJQM%3D' 'https://aka.doubaocdn.com/s/VHhBCQ67ir'
-          dl 'TVBox-Android-1.11.apk' 'https://p26-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/bc2b607be7be40629c25fe4d6b539b9d~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=021796039806153fdbddc070004080a2100000000200045e2f3ef&rrcfp=935dee89&x-expires=1796645309&x-signature=KDkb34ykXYOLjjZvWi8PksfUOtU%3D' 'https://aka.doubaocdn.com/s/PeRLwmROrK'
+          set -euxo pipefail
+          curl -fL --retry 2 --retry-delay 5 --connect-timeout 15 --max-time 300 -o 'TVBox-Desktop-Setup-1.11.exe' 'https://p3-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/89e091866f5645c18eeb71d98da26e60~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=021796039806153fdbddc070004080a2100000000200045e2f3ef&rrcfp=935dee89&x-expires=1796645308&x-signature=UsW%2FkIu4SDazJwbdrGK8VCtERTk%3D'
+          curl -fL --retry 2 --retry-delay 5 --connect-timeout 15 --max-time 300 -o 'TVBox-Desktop-Portable-1.11.zip' 'https://p6-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/c9772a7afd8f4cb283bea86d8ae98811~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=021796039806153fdbddc070004080a2100000000200045e2f3ef&rrcfp=935dee89&x-expires=1796645308&x-signature=R6Kq%2BvjHvuV0jzhGuUUMWOpNJQM%3D'
+          curl -fL --retry 2 --retry-delay 5 --connect-timeout 15 --max-time 300 -o 'TVBox-Android-1.11.apk' 'https://p26-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/bc2b607be7be40629c25fe4d6b539b9d~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=021796039806153fdbddc070004080a2100000000200045e2f3ef&rrcfp=935dee89&x-expires=1796645309&x-signature=KDkb34ykXYOLjjZvWi8PksfUOtU%3D'
           ls -l
           echo '907FBD35FF703DFECF8453C84E063A14E14B595557C42AB0F69C7DA1B90C0580  TVBox-Desktop-Setup-1.11.exe' | sha256sum -c -
           echo 'F88CE1B2C5D5B98FDCD1B852B013DD35608741CA54312FE281F97846A0061A48  TVBox-Desktop-Portable-1.11.zip' | sha256sum -c -
