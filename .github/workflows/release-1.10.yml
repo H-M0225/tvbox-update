@@ -16,9 +16,18 @@ jobs:
       - name: Download and verify assets
         run: |
           set -euo pipefail
-          curl -fL --retry 3 --retry-delay 5 -o 'TVBox-Desktop-Setup-1.10.exe' 'https://aka.doubaocdn.com/s/XTVr9fcwyo'
-          curl -fL --retry 3 --retry-delay 5 -o 'TVBox-Desktop-Portable-1.10.zip' 'https://aka.doubaocdn.com/s/QrDqSXCmWp'
-          curl -fL --retry 3 --retry-delay 5 -o 'TVBox-Android-1.10.apk' 'https://aka.doubaocdn.com/s/LFBiR9oO41'
+          dl() {
+            dest="$1"; url="$2"
+            for i in 1 2 3; do
+              curl -fL --retry 5 --retry-all-errors --retry-delay 10 --connect-timeout 30 -o "$dest" "$url" && return 0
+              wget --no-check-certificate -t 3 -T 120 -O "$dest" "$url" && return 0
+              sleep 15
+            done
+            return 1
+          }
+          dl 'TVBox-Desktop-Setup-1.10.exe' 'https://aka.doubaocdn.com/s/XTVr9fcwyo'
+          dl 'TVBox-Desktop-Portable-1.10.zip' 'https://aka.doubaocdn.com/s/QrDqSXCmWp'
+          dl 'TVBox-Android-1.10.apk' 'https://aka.doubaocdn.com/s/LFBiR9oO41'
           ls -l
           echo 'FC32C81C2CDEBDFA79CD3C3B1162EAF1E9FC4F1042E1CEBB2DFF291E6F6C00D3  TVBox-Desktop-Setup-1.10.exe' | sha256sum -c -
           echo '6B6F91D2D34B8323804EB6AC035E00BA56BF924AAE315BC09571E981F16F7054  TVBox-Desktop-Portable-1.10.zip' | sha256sum -c -
