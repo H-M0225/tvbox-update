@@ -1,14 +1,14 @@
 {
-  "version": "1.7",
+  "version": "1.8",
   "releasedAt": "2026-11-30",
-  "notes": "两端线路标注画质（1080P/720P等），分类地区标签去掉“国家/地区”前缀",
+  "notes": "两端线路按画质从高到低排序，并默认优先播放清晰度最高的线路；上一版已标注画质、分类地区标签去掉前缀",
   "desktop": {
-    "version": "1.7",
-    "installer": "https://aka.doubaocdn.com/s/6VUIh59hWm",
-    "portable": "https://aka.doubaocdn.com/s/5hNcFsTjYS"
+    "version": "1.8",
+    "installer": "https://aka.doubaocdn.com/s/nrVasBmPVH",
+    "portable": "https://aka.doubaocdn.com/s/T9JtZX1wIW"
   },
   "mobile": {
-    "version": "1.7",
-    "apk": "https://aka.doubaocdn.com/s/q87rCcrKjF"
+    "version": "1.8",
+    "apk": "https://aka.doubaocdn.com/s/BnIVcegaSG"
   }
 }
