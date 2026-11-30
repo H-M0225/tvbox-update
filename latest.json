@@ -1,14 +1,14 @@
 {
-  "version": "1.12",
+  "version": "1.13",
   "releasedAt": "2026-11-30",
-  "notes": "电脑版与手机版设置页的所有区块默认收起，点击标题展开",
+  "notes": "更新播放源：换用实测 1080P 的魔都、天翼、量子、非凡、非凡影视，下线 720P 的 360 资源；画质标注按宽高与码率识别，多档 m3u8 直接锁定最高清晰度",
   "desktop": {
-    "version": "1.12",
-    "installer": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.12/TVBox-Desktop-Setup-1.12.exe",
-    "portable": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.12/TVBox-Desktop-Portable-1.12.zip"
+    "version": "1.13",
+    "installer": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.13/TVBox-Desktop-Setup-1.13.exe",
+    "portable": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.13/TVBox-Desktop-Portable-1.13.zip"
   },
   "mobile": {
-    "version": "1.12",
-    "apk": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.12/TVBox-Android-1.12.apk"
+    "version": "1.13",
+    "apk": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.13/TVBox-Android-1.13.apk"
   }
 }
