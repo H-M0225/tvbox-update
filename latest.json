@@ -4,11 +4,11 @@
   "notes": "两端线路按画质从高到低排序，并默认优先播放清晰度最高的线路；上一版已标注画质、分类地区标签去掉前缀",
   "desktop": {
     "version": "1.8",
-    "installer": "https://aka.doubaocdn.com/s/nrVasBmPVH",
-    "portable": "https://aka.doubaocdn.com/s/T9JtZX1wIW"
+    "installer": "https://aka.doubaocdn.com/s/Eo9YHegp1f",
+    "portable": "https://aka.doubaocdn.com/s/htCrGvLhVI"
   },
   "mobile": {
     "version": "1.8",
-    "apk": "https://aka.doubaocdn.com/s/BnIVcegaSG"
+    "apk": "https://aka.doubaocdn.com/s/2sTnVuKDs1"
   }
 }
