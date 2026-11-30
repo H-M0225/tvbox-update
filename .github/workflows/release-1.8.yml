@@ -16,13 +16,13 @@ jobs:
       - name: Download and verify assets
         run: |
           set -euo pipefail
-          curl -fL --retry 3 --retry-delay 5 -o 'TVBox-电脑版-1.8.exe' 'https://aka.doubaocdn.com/s/Eo9YHegp1f'
-          curl -fL --retry 3 --retry-delay 5 -o 'TVBox-电脑版-1.8.zip' 'https://aka.doubaocdn.com/s/htCrGvLhVI'
-          curl -fL --retry 3 --retry-delay 5 -o 'TVBox-手机版-1.8.apk' 'https://aka.doubaocdn.com/s/xBk7VQGAZw'
+          curl -fL --retry 3 --retry-delay 5 -o 'TVBox-Desktop-Setup-1.8.exe' 'https://aka.doubaocdn.com/s/Eo9YHegp1f'
+          curl -fL --retry 3 --retry-delay 5 -o 'TVBox-Desktop-Portable-1.8.zip' 'https://aka.doubaocdn.com/s/htCrGvLhVI'
+          curl -fL --retry 3 --retry-delay 5 -o 'TVBox-Android-1.8.apk' 'https://aka.doubaocdn.com/s/xBk7VQGAZw'
           ls -l
-          echo '1254465F4D5CFDFC288FAF410062895DB74149436ACD460CE6CBF931E637E0C3  TVBox-电脑版-1.8.exe' | sha256sum -c -
-          echo 'A2D79EB685565B1D183017CE5A2365BEBD144EB0CAAD58642D3FC4447AD3F357  TVBox-电脑版-1.8.zip' | sha256sum -c -
-          echo '328F525490C72C1289B7A22A1DA0B3F471270039B548EE8FA7C2B5F37A050DA0  TVBox-手机版-1.8.apk' | sha256sum -c -
+          echo '1254465F4D5CFDFC288FAF410062895DB74149436ACD460CE6CBF931E637E0C3  TVBox-Desktop-Setup-1.8.exe' | sha256sum -c -
+          echo 'A2D79EB685565B1D183017CE5A2365BEBD144EB0CAAD58642D3FC4447AD3F357  TVBox-Desktop-Portable-1.8.zip' | sha256sum -c -
+          echo '328F525490C72C1289B7A22A1DA0B3F471270039B548EE8FA7C2B5F37A050DA0  TVBox-Android-1.8.apk' | sha256sum -c -
 
       - name: Publish GitHub Release
         env:
@@ -31,12 +31,11 @@ jobs:
           set -euo pipefail
           REPO='${{ github.repository }}'
           if gh release view v1.8 --repo "$REPO" >/dev/null 2>&1; then
-            gh release upload v1.8 --repo "$REPO" --clobber 'TVBox-电脑版-1.8.exe' 'TVBox-电脑版-1.8.zip' 'TVBox-手机版-1.8.apk'
-          else
-            gh release create v1.8 \
-              --repo "$REPO" \
-              --target '${{ github.sha }}' \
-              --title 'TVBox 1.8' \
-              --notes '两端线路按画质从高到低排序，并默认优先播放清晰度最高的线路。' \
-              'TVBox-电脑版-1.8.exe' 'TVBox-电脑版-1.8.zip' 'TVBox-手机版-1.8.apk'
+            gh release delete v1.8 --repo "$REPO" --yes --cleanup-tag
           fi
+          gh release create v1.8 \
+            --repo "$REPO" \
+            --target '${{ github.sha }}' \
+            --title 'TVBox 1.8' \
+            --notes '两端线路按画质从高到低排序，并默认优先播放清晰度最高的线路。' \
+            'TVBox-Desktop-Setup-1.8.exe' 'TVBox-Desktop-Portable-1.8.zip' 'TVBox-Android-1.8.apk'
