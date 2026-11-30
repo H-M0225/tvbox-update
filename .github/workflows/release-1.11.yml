@@ -1,0 +1,61 @@
+name: Release 1.11
+
+on:
+  push:
+    paths:
+      - '.github/workflows/release-1.11.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and verify assets
+        run: |
+          set -euo pipefail
+          dl() {
+            dest="$1"; url="$2"
+            for i in 1 2 3; do
+              curl -fL --retry 5 --retry-all-errors --retry-delay 10 --connect-timeout 30 -o "$dest" "$url" && return 0
+              wget --no-check-certificate -t 3 -T 120 -O "$dest" "$url" && return 0
+              sleep 15
+            done
+            return 1
+          }
+          dl 'TVBox-Desktop-Setup-1.11.exe' 'https://aka.doubaocdn.com/s/5hgKDq0xZg'
+          dl 'TVBox-Desktop-Portable-1.11.zip' 'https://aka.doubaocdn.com/s/VHhBCQ67ir'
+          dl 'TVBox-Android-1.11.apk' 'https://aka.doubaocdn.com/s/PeRLwmROrK'
+          ls -l
+          echo '907FBD35FF703DFECF8453C84E063A14E14B595557C42AB0F69C7DA1B90C0580  TVBox-Desktop-Setup-1.11.exe' | sha256sum -c -
+          echo 'F88CE1B2C5D5B98FDCD1B852B013DD35608741CA54312FE281F97846A0061A48  TVBox-Desktop-Portable-1.11.zip' | sha256sum -c -
+          echo '1D6D1D6B8C77D96D44B1E212E1A1702CA34A88799D45B22705E8947BD5796627  TVBox-Android-1.11.apk' | sha256sum -c -
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REPO='${{ github.repository }}'
+          if gh release view v1.11 --repo "$REPO" >/dev/null 2>&1; then
+            gh release delete v1.11 --repo "$REPO" --yes --cleanup-tag
+          fi
+          gh release create v1.11 \
+            --repo "$REPO" \
+            --target '${{ github.sha }}' \
+            --title 'TVBox 1.11' \
+            --notes '电脑版与手机版删除「AI短剧」「综艺」分类，只保留电影、电视剧、动漫。' \
+            'TVBox-Desktop-Setup-1.11.exe' 'TVBox-Desktop-Portable-1.11.zip' 'TVBox-Android-1.11.apk'
+
+      - name: Remove older releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REPO='${{ github.repository }}'
+          gh release list --repo "$REPO" --limit 100 --json tagName --jq '.[].tagName' | while read -r tag; do
+            if [ -z "$tag" ] || [ "$tag" = 'v1.11' ]; then continue; fi
+            gh release delete "$tag" --repo "$REPO" --yes --cleanup-tag || true
+          done
