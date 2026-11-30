@@ -4,11 +4,11 @@
   "notes": "两端线路按画质从高到低排序，并默认优先播放清晰度最高的线路；上一版已标注画质、分类地区标签去掉前缀",
   "desktop": {
     "version": "1.8",
-    "installer": "https://aka.doubaocdn.com/s/Eo9YHegp1f",
-    "portable": "https://aka.doubaocdn.com/s/htCrGvLhVI"
+    "installer": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.8/TVBox-Desktop-Setup-1.8.exe",
+    "portable": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.8/TVBox-Desktop-Portable-1.8.zip"
   },
   "mobile": {
     "version": "1.8",
-    "apk": "https://aka.doubaocdn.com/s/xBk7VQGAZw"
+    "apk": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.8/TVBox-Android-1.8.apk"
   }
 }
