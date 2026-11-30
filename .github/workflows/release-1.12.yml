@@ -1,0 +1,52 @@
+name: Release 1.12
+
+on:
+  push:
+    paths:
+      - '.github/workflows/release-1.12.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download assets
+        run: |
+          set -euxo pipefail
+          wget --no-check-certificate -t 5 -T 300 --waitretry=5 -O 'TVBox-Desktop-Setup-1.12.exe' 'https://aka.doubaocdn.com/s/cbtZQ90tmq'
+          wget --no-check-certificate -t 5 -T 300 --waitretry=5 -O 'TVBox-Desktop-Portable-1.12.zip' 'https://aka.doubaocdn.com/s/E92yvYIzd8'
+          wget --no-check-certificate -t 5 -T 300 --waitretry=5 -O 'TVBox-Android-1.12.apk' 'https://aka.doubaocdn.com/s/A4biPans6A'
+          ls -l
+          echo '990E27871113BE9BC5DF0D850D45BB4C98A416CBC95238BA0747B477986DB093  TVBox-Desktop-Setup-1.12.exe' | sha256sum -c -
+          echo '2ADD229D7A152803DA3C6214B5B327A55F9428C5895BF093E97ACCD7DB10B438  TVBox-Desktop-Portable-1.12.zip' | sha256sum -c -
+          echo 'F1D9FB48F64A3CFC7A75527999C3C2599F39F53CAD07B8534FC68EEAB48F3440  TVBox-Android-1.12.apk' | sha256sum -c -
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REPO='${{ github.repository }}'
+          if gh release view v1.12 --repo "$REPO" >/dev/null 2>&1; then
+            gh release delete v1.12 --repo "$REPO" --yes --cleanup-tag
+          fi
+          gh release create v1.12 \
+            --repo "$REPO" \
+            --target '${{ github.sha }}' \
+            --title 'TVBox 1.12' \
+            --notes '电脑版与手机版设置页的所有区块默认收起，点击标题展开。' \
+            'TVBox-Desktop-Setup-1.12.exe' 'TVBox-Desktop-Portable-1.12.zip' 'TVBox-Android-1.12.apk'
+
+      - name: Remove older releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REPO='${{ github.repository }}'
+          gh release list --repo "$REPO" --limit 100 --json tagName --jq '.[].tagName' | while read -r tag; do
+            if [ -z "$tag" ] || [ "$tag" = 'v1.12' ]; then continue; fi
+            gh release delete "$tag" --repo "$REPO" --yes --cleanup-tag || true
+          done
