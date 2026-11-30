@@ -1,0 +1,41 @@
+name: Release 1.9
+
+on:
+  push:
+    paths:
+      - '.github/workflows/release-1.9.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and verify assets
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 5 -o 'TVBox-Desktop-Setup-1.9.exe' 'https://aka.doubaocdn.com/s/CvqeRA9pvP'
+          curl -fL --retry 3 --retry-delay 5 -o 'TVBox-Desktop-Portable-1.9.zip' 'https://aka.doubaocdn.com/s/p83bQ1Dj5w'
+          curl -fL --retry 3 --retry-delay 5 -o 'TVBox-Android-1.9.apk' 'https://aka.doubaocdn.com/s/fYHsMO8UaT'
+          ls -l
+          echo '896D9912CC47ADE6C06899C959C18C110BEF309D279B7892B76D2AFB8CF5FA00  TVBox-Desktop-Setup-1.9.exe' | sha256sum -c -
+          echo '5326B0483B89CFAB6920280B53E5597CEAA9966CF03686070F3E5864F609E6CE  TVBox-Desktop-Portable-1.9.zip' | sha256sum -c -
+          echo '8E98D3842E731D039C497800B2BF29D1D546875041EC86BA510D9A7728486C3D  TVBox-Android-1.9.apk' | sha256sum -c -
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REPO='${{ github.repository }}'
+          if gh release view v1.9 --repo "$REPO" >/dev/null 2>&1; then
+            gh release delete v1.9 --repo "$REPO" --yes --cleanup-tag
+          fi
+          gh release create v1.9 \
+            --repo "$REPO" \
+            --target '${{ github.sha }}' \
+            --title 'TVBox 1.9' \
+            --notes '电脑版收藏与观看历史改为左右两栏并放大标题控件；手机版清空按钮与折叠箭头拉开距离，避免误触。' \
+            'TVBox-Desktop-Setup-1.9.exe' 'TVBox-Desktop-Portable-1.9.zip' 'TVBox-Android-1.9.apk'
