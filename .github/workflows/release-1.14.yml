@@ -16,12 +16,12 @@ jobs:
       - name: Download assets
         run: |
           set -euxo pipefail
-          wget --no-check-certificate -t 5 -T 300 --waitretry=5 -O 'TVBox-Desktop-Setup-1.14.exe' 'https://aka.doubaocdn.com/s/Nkq5L2oU7K'
-          wget --no-check-certificate -t 5 -T 300 --waitretry=5 -O 'TVBox-Desktop-Portable-1.14.zip' 'https://aka.doubaocdn.com/s/ZfZALFYz70'
-          wget --no-check-certificate -t 5 -T 300 --waitretry=5 -O 'TVBox-Android-1.14.apk' 'https://aka.doubaocdn.com/s/1TvR52qenV'
+          wget --no-check-certificate -t 5 -T 300 --waitretry=5 -O 'TVBox-Desktop-Setup-1.14.exe' 'https://aka.doubaocdn.com/s/HAU5uvIjwg'
+          wget --no-check-certificate -t 5 -T 300 --waitretry=5 -O 'TVBox-Desktop-Portable-1.14.zip' 'https://aka.doubaocdn.com/s/We2vTSWV9x'
+          wget --no-check-certificate -t 5 -T 300 --waitretry=5 -O 'TVBox-Android-1.14.apk' 'https://aka.doubaocdn.com/s/hKC03UlNQ9'
           ls -l
-          echo '755EDE1E25A17424E8152D596E802E21C4DB0CF66437F736D1E80E4F27245A68  TVBox-Desktop-Setup-1.14.exe' | sha256sum -c -
-          echo 'F83AF697AAC034835872F00E6F0CC00CBE61E341DB854B913E00E79C45A7F9BA  TVBox-Desktop-Portable-1.14.zip' | sha256sum -c -
+          echo '1F37FD764B7F8E216EC39518E9DF3C553F3960EEF607BC7FE1CD028385573908  TVBox-Desktop-Setup-1.14.exe' | sha256sum -c -
+          echo '16DA75D7C18B930B583D2097F3FA6C7E912DB17A4F6151ABB1A99AB170373557  TVBox-Desktop-Portable-1.14.zip' | sha256sum -c -
           echo '37CBD594BB7F974EFBDC4614FDBC34733D6EE78BF1B12FCC6783C411C9F6ADAA  TVBox-Android-1.14.apk' | sha256sum -c -
 
       - name: Publish GitHub Release
@@ -37,7 +37,7 @@ jobs:
             --repo "$REPO" \
             --target '${{ github.sha }}' \
             --title 'TVBox 1.14' \
-            --notes '收藏与观看历史支持单条记录删除：电脑版每条收藏卡片和每条观看记录都带「删除」按钮，手机版每条收藏/历史右侧带 ✕，不用再为删掉一条而清空全部。此版同时修正电脑版应用图标为渐变样式。' \
+            --notes '收藏与观看历史支持单条记录删除：电脑版每条收藏卡片和每条观看记录都带「删除」按钮，手机版每条收藏/历史右侧带 ✕，不用再为删掉一条而清空全部。此版修正电脑版应用图标为渐变样式，并将启动窗口大小简化为 1080P / 1440P / 4K 三档；同时为主进程加入分片并行加速，缓解量子资源等限速线路的播放卡顿。' \
             'TVBox-Desktop-Setup-1.14.exe' 'TVBox-Desktop-Portable-1.14.zip' 'TVBox-Android-1.14.apk'
 
       - name: Remove older releases
