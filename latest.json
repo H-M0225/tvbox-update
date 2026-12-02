@@ -1,7 +1,7 @@
 {
   "version": "1.14",
   "releasedAt": "2026-12-02",
-  "notes": "收藏与观看历史支持单条删除：电脑版每条收藏卡片、每条观看记录都带「删除」按钮，手机版每条收藏/历史右侧带 ✕，不必再清空全部",
+  "notes": "收藏与观看历史支持单条删除；启动窗口大小改为 1080P / 1440P / 4K 三档；电脑版修正渐变图标，并加入分片并行加速，缓解量子资源等限速线路的播放卡顿",
   "desktop": {
     "version": "1.14",
     "installer": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.14/TVBox-Desktop-Setup-1.14.exe",
