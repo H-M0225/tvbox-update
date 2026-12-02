@@ -13,12 +13,17 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      - name: Install downloader
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq aria2
+
       - name: Download assets
         run: |
           set -euxo pipefail
-          wget --no-check-certificate -t 5 -T 300 --waitretry=5 -O 'TVBox-Desktop-Setup-1.14.exe' 'https://aka.doubaocdn.com/s/HAU5uvIjwg'
-          wget --no-check-certificate -t 5 -T 300 --waitretry=5 -O 'TVBox-Desktop-Portable-1.14.zip' 'https://aka.doubaocdn.com/s/We2vTSWV9x'
-          wget --no-check-certificate -t 5 -T 300 --waitretry=5 -O 'TVBox-Android-1.14.apk' 'https://aka.doubaocdn.com/s/hKC03UlNQ9'
+          aria2c -x8 -s8 -k1M --max-tries=5 --retry-wait=3 --timeout=120 --console-log-level=warn -o 'TVBox-Desktop-Setup-1.14.exe' 'https://aka.doubaocdn.com/s/HAU5uvIjwg'
+          aria2c -x8 -s8 -k1M --max-tries=5 --retry-wait=3 --timeout=120 --console-log-level=warn -o 'TVBox-Desktop-Portable-1.14.zip' 'https://aka.doubaocdn.com/s/We2vTSWV9x'
+          aria2c -x8 -s8 -k1M --max-tries=5 --retry-wait=3 --timeout=120 --console-log-level=warn -o 'TVBox-Android-1.14.apk' 'https://aka.doubaocdn.com/s/hKC03UlNQ9'
           ls -l
           echo '1F37FD764B7F8E216EC39518E9DF3C553F3960EEF607BC7FE1CD028385573908  TVBox-Desktop-Setup-1.14.exe' | sha256sum -c -
           echo '16DA75D7C18B930B583D2097F3FA6C7E912DB17A4F6151ABB1A99AB170373557  TVBox-Desktop-Portable-1.14.zip' | sha256sum -c -
@@ -37,7 +42,7 @@ jobs:
             --repo "$REPO" \
             --target '${{ github.sha }}' \
             --title 'TVBox 1.14' \
-            --notes '收藏与观看历史支持单条记录删除：电脑版每条收藏卡片和每条观看记录都带「删除」按钮，手机版每条收藏/历史右侧带 ✕，不用再为删掉一条而清空全部。此版修正电脑版应用图标为渐变样式，并将启动窗口大小简化为 1080P / 1440P / 4K 三档；同时为主进程加入分片并行加速，缓解量子资源等限速线路的播放卡顿。' \
+            --notes '收藏与观看历史支持单条记录删除：电脑版每条收藏卡片和每条观看记录都带「删除」按钮，手机版每条收藏/历史右侧带 ✕，不用再为删掉一条而清空全部。此版修正电脑版应用图标为渐变样式，将启动窗口大小简化为 1080P / 1440P / 4K 三档，并为主进程加入分片并行加速，缓解量子资源等限速线路的播放卡顿。' \
             'TVBox-Desktop-Setup-1.14.exe' 'TVBox-Desktop-Portable-1.14.zip' 'TVBox-Android-1.14.apk'
 
       - name: Remove older releases
