@@ -16,9 +16,9 @@ jobs:
       - name: Download assets
         run: |
           set -euxo pipefail
-          wget --no-check-certificate -t 5 -T 300 --waitretry=5 -O 'TVBox-Desktop-Setup-1.14.exe' 'https://aka.doubaocdn.com/s/7YsqlnuSZw'
-          wget --no-check-certificate -t 5 -T 300 --waitretry=5 -O 'TVBox-Desktop-Portable-1.14.zip' 'https://aka.doubaocdn.com/s/oaQCOvubXX'
-          wget --no-check-certificate -t 5 -T 300 --waitretry=5 -O 'TVBox-Android-1.14.apk' 'https://aka.doubaocdn.com/s/bVSDOQIqFb'
+          wget --no-check-certificate -t 5 -T 300 --waitretry=5 -O 'TVBox-Desktop-Setup-1.14.exe' 'https://aka.doubaocdn.com/s/Nkq5L2oU7K'
+          wget --no-check-certificate -t 5 -T 300 --waitretry=5 -O 'TVBox-Desktop-Portable-1.14.zip' 'https://aka.doubaocdn.com/s/ZfZALFYz70'
+          wget --no-check-certificate -t 5 -T 300 --waitretry=5 -O 'TVBox-Android-1.14.apk' 'https://aka.doubaocdn.com/s/1TvR52qenV'
           ls -l
           echo '755EDE1E25A17424E8152D596E802E21C4DB0CF66437F736D1E80E4F27245A68  TVBox-Desktop-Setup-1.14.exe' | sha256sum -c -
           echo 'F83AF697AAC034835872F00E6F0CC00CBE61E341DB854B913E00E79C45A7F9BA  TVBox-Desktop-Portable-1.14.zip' | sha256sum -c -
