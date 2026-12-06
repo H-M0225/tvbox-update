@@ -22,12 +22,12 @@ jobs:
       - name: Download assets
         run: |
           set -euxo pipefail
-          aria2c -x8 -s8 -k1M --max-tries=5 --retry-wait=3 --timeout=120 --console-log-level=warn -o 'TVBox-Desktop-Setup-1.8.exe' 'https://aka.doubaocdn.com/s/V32muN0M2i'
-          aria2c -x8 -s8 -k1M --max-tries=5 --retry-wait=3 --timeout=120 --console-log-level=warn -o 'TVBox-Desktop-Portable-1.8.zip' 'https://aka.doubaocdn.com/s/VOcVLynBcq'
+          aria2c -x8 -s8 -k1M --max-tries=5 --retry-wait=3 --timeout=120 --console-log-level=warn -o 'TVBox-Desktop-Setup-1.8.exe' 'https://aka.doubaocdn.com/s/6IIxU0yArK'
+          aria2c -x8 -s8 -k1M --max-tries=5 --retry-wait=3 --timeout=120 --console-log-level=warn -o 'TVBox-Desktop-Portable-1.8.zip' 'https://aka.doubaocdn.com/s/HhozQNRUrm'
           aria2c -x8 -s8 -k1M --max-tries=5 --retry-wait=3 --timeout=120 --console-log-level=warn -o 'TVBox-Android-1.8.apk' 'https://aka.doubaocdn.com/s/Ph54onVOjX'
           ls -l
-          echo '04B2CF0F2FE3E8E2072448939F72DF98758B8FE56C955434BE3FA0279850B906  TVBox-Desktop-Setup-1.8.exe' | sha256sum -c -
-          echo 'F54585B5B6F0C955DB80B5BEC21DD90B41A1C7A47D6A4C5F66F9889A3AFD2360  TVBox-Desktop-Portable-1.8.zip' | sha256sum -c -
+          echo 'BBA4D9D1D081C59A0308BE4B5BC5820C9A6D87A7439F6AD4ECB8B68B45A5F11F  TVBox-Desktop-Setup-1.8.exe' | sha256sum -c -
+          echo 'F0514724D628870C8489F16FAC843B386422855047CC7C9F6C9C5CA3C8B921F2  TVBox-Desktop-Portable-1.8.zip' | sha256sum -c -
           echo '919EA26E42DA8F183F27765603EFF3DFB718109C06CF254CC57574F3EE9D30BB  TVBox-Android-1.8.apk' | sha256sum -c -
 
       - name: Publish GitHub Release
@@ -43,7 +43,7 @@ jobs:
             --repo "$REPO" \
             --target '${{ github.sha }}' \
             --title 'TVBox 1.8' \
-            --notes '影视源重新审计并同步双端：删除百度云、火狐等超时源，删除低于 1080P 或加载慢的源；保留天翼、虎牙、红牛、光速、金鹰、速播 6 条，最新片源实测 1920x1080。电脑版与手机版同步更新，版本 1.8。' \
+            --notes '影视源重新审计并同步双端：删除百度云、火狐等超时源，删除低于 1080P 或加载慢的源；保留天翼、虎牙、红牛、光速、金鹰、速播 6 条，最新片源实测 1920x1080。电脑版与手机版同步更新，首页分区已切换到保留源，版本 1.8。' \
             'TVBox-Desktop-Setup-1.8.exe' 'TVBox-Desktop-Portable-1.8.zip' 'TVBox-Android-1.8.apk'
 
       - name: Remove older releases
