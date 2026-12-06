@@ -1,0 +1,57 @@
+name: Release 1.7
+
+on:
+  push:
+    paths:
+      - '.github/workflows/release-1.7.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install downloader
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq aria2
+
+      - name: Download assets
+        run: |
+          set -euxo pipefail
+          aria2c -x8 -s8 -k1M --max-tries=5 --retry-wait=3 --timeout=120 --console-log-level=warn -o 'TVBox-Desktop-Setup-1.7.exe' 'https://aka.doubaocdn.com/s/hQtNfU1enV'
+          aria2c -x8 -s8 -k1M --max-tries=5 --retry-wait=3 --timeout=120 --console-log-level=warn -o 'TVBox-Desktop-Portable-1.7.zip' 'https://aka.doubaocdn.com/s/jNFDMXcdVC'
+          aria2c -x8 -s8 -k1M --max-tries=5 --retry-wait=3 --timeout=120 --console-log-level=warn -o 'TVBox-Android-1.7.apk' 'https://aka.doubaocdn.com/s/V4toTVJF1i'
+          ls -l
+          echo 'B11AEE8EF69BFC20B1C77BFEDF6D3FF49650CDA6C84B643DADA08790A8123DCA  TVBox-Desktop-Setup-1.7.exe' | sha256sum -c -
+          echo 'D95F0103AA1E05D38460FCD71562197D864BF817394C4976A0BE20404EF525ED  TVBox-Desktop-Portable-1.7.zip' | sha256sum -c -
+          echo 'F1EAE64BFD10164E638303207BE02997911FD2D2E83E5BDA07E545CA9BEDA99C  TVBox-Android-1.7.apk' | sha256sum -c -
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REPO='${{ github.repository }}'
+          if gh release view v1.7 --repo "$REPO" >/dev/null 2>&1; then
+            gh release delete v1.7 --repo "$REPO" --yes --cleanup-tag
+          fi
+          gh release create v1.7 \
+            --repo "$REPO" \
+            --target '${{ github.sha }}' \
+            --title 'TVBox 1.7' \
+            --notes '新增 AI 剧、疑似 AI 生成剧与三级片/成人内容过滤，电脑版和手机版同步生效；影视源保持 10 条，1080P 源可用；手机版搜索框直接置顶。' \
+            'TVBox-Desktop-Setup-1.7.exe' 'TVBox-Desktop-Portable-1.7.zip' 'TVBox-Android-1.7.apk'
+
+      - name: Remove older releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REPO='${{ github.repository }}'
+          gh release list --repo "$REPO" --limit 100 --json tagName --jq '.[].tagName' | while read -r tag; do
+            if [ -z "$tag" ] || [ "$tag" = 'v1.7' ]; then continue; fi
+            gh release delete "$tag" --repo "$REPO" --yes --cleanup-tag || true
+          done

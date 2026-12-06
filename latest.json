@@ -1,14 +1,14 @@
 {
-  "version": "1.6",
+  "version": "1.7",
   "releasedAt": "2026-12-06",
-  "notes": "影视源扩充到 10 条，新增红牛、光速、火狐、金鹰、百度云，最新片源实测 1080P；手机版移除搜索框上方整块品牌图标区",
+  "notes": "新增 AI 剧、疑似 AI 生成剧与三级片/成人内容过滤，电脑版和手机版同步生效；影视源保持 10 条，1080P 源可用；手机版搜索框直接置顶",
   "desktop": {
-    "version": "1.6",
-    "installer": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.6/TVBox-Desktop-Setup-1.6.exe",
-    "portable": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.6/TVBox-Desktop-Portable-1.6.zip"
+    "version": "1.7",
+    "installer": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.7/TVBox-Desktop-Setup-1.7.exe",
+    "portable": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.7/TVBox-Desktop-Portable-1.7.zip"
   },
   "mobile": {
-    "version": "1.6",
-    "apk": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.6/TVBox-Android-1.6.apk"
+    "version": "1.7",
+    "apk": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.7/TVBox-Android-1.7.apk"
   }
 }
