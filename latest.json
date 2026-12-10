@@ -1,14 +1,14 @@
 {
-  "version": "1.8",
-  "releasedAt": "2026-12-06",
-  "notes": "影视源重新审计：删除百度云、火狐等超时源，删除低于 1080P 或加载慢的源；保留天翼、虎牙、红牛、光速、金鹰、速播 6 条，最新片源实测 1920x1080，电脑版与手机版同步",
+  "version": "1.9.6",
+  "releasedAt": "2026-12-10",
+  "notes": "低清/横版封面改为模糊底图+原图完整显示，不再拉花；屏蔽 AI 短剧与 AI 自制剧（跨源同名一并过滤）；影视源整理为 9 条，剔除超时与低于 1080P 的源。电脑版与手机版同步更新",
   "desktop": {
-    "version": "1.8",
-    "installer": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.8/TVBox-Desktop-Setup-1.8.exe",
-    "portable": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.8/TVBox-Desktop-Portable-1.8.zip"
+    "version": "1.9.6",
+    "installer": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.9.6/TVBox-Desktop-Setup-1.9.6.exe",
+    "portable": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.9.6/TVBox-Desktop-Portable-1.9.6.zip"
   },
   "mobile": {
-    "version": "1.8",
-    "apk": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.8/TVBox-Android-1.8.apk"
+    "version": "1.9.6",
+    "apk": "https://gh-proxy.com/https://github.com/H-M0225/tvbox-update/releases/download/v1.9.6/TVBox-Android-1.9.6.apk"
   }
 }
